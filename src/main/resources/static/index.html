@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线问答与知识分享平台</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+        <div class="brand centered auth-brand">
+            <div class="brand-mark">Q</div>
+            <div>
+                <h1>在线问答与知识分享平台</h1>
+            </div>
+        </div>
+
+        <section id="loginPanel" class="auth-panel">
+            <h2>用户登录</h2>
+            <form id="loginForm" class="form-grid">
+                <label>
+                    用户名
+                    <input name="username" type="text" placeholder="请输入用户名" required>
+                </label>
+                <label>
+                    密码
+                    <input name="password" type="password" placeholder="请输入密码" required>
+                </label>
+                <button type="submit">登录</button>
+                <button id="showRegisterBtn" class="secondary-action" type="button">用户注册</button>
+            </form>
+        </section>
+
+        <section id="registerPanel" class="auth-panel hidden">
+            <h2>用户注册</h2>
+            <form id="registerForm" class="form-grid">
+                <label>
+                    用户名
+                    <input name="username" type="text" placeholder="请输入用户名" required>
+                </label>
+                <label>
+                    密码
+                    <input name="password" type="password" placeholder="请输入密码" required>
+                </label>
+                <label>
+                    昵称
+                    <input name="nickname" type="text" placeholder="请输入昵称">
+                </label>
+                <label>
+                    邮箱
+                    <input name="email" type="email" placeholder="请输入邮箱">
+                </label>
+                <button type="submit">注册</button>
+                <button id="backLoginBtn" class="secondary-action" type="button">返回登录</button>
+            </form>
+        </section>
+    </div>
+</section>
+
+<div id="mainScreen" class="app-shell hidden">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand app-brand">
+                <div class="brand-mark">Q</div>
+                <div>
+                    <h1>在线问答与知识分享平台</h1>
+                    <p id="loginState">未登录</p>
+                </div>
+            </div>
+
+            <nav class="tabs" aria-label="功能导航">
+                <button class="tab active" data-tab="recommended">推荐</button>
+                <button class="tab" data-tab="articles">文章</button>
+                <button id="topWriteBtn" class="write-nav-btn" type="button">发布文章</button>
+            </nav>
+
+            <form id="searchForm" class="search-box">
+                <input id="searchInput" type="search" placeholder="搜索所有文章">
+                <button type="submit">搜索</button>
+            </form>
+
+            <div class="top-actions">
+                <button id="refreshBtn" class="secondary-btn" type="button">刷新</button>
+                <button id="logoutBtn" class="secondary-btn" type="button">退出登录</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-layout">
+        <section class="feed-column">
+            <section id="message" class="message" hidden></section>
+
+            <section id="recommendedView" class="view active">
+                <div id="recommendedList" class="article-list"></div>
+            </section>
+
+            <section id="articlesView" class="view">
+                <div id="articleList" class="article-list"></div>
+            </section>
+
+            <section id="writeView" class="view">
+                <section id="articleEditor" class="panel editor-panel">
+                    <div class="panel-head">
+                        <h2>发布文章</h2>
+                    </div>
+                    <form id="articleForm" class="form-grid">
+                        <label>
+                            标题
+                            <input name="title" type="text" placeholder="请输入文章标题" required>
+                        </label>
+                        <label>
+                            摘要
+                            <input name="summary" type="text" placeholder="请输入文章摘要">
+                        </label>
+                        <label>
+                            内容
+                            <textarea id="articleContentInput" name="content" rows="5" placeholder="请输入文章内容" required></textarea>
+                        </label>
+                        <div class="editor-tools">
+                            <label class="file-action-btn" for="articleInlineImageInput">插入正文图片</label>
+                            <input id="articleInlineImageInput" class="file-input-hidden" type="file" accept="image/*">
+                        </div>
+                        <label>
+                            文章封面
+                            <input name="coverFile" type="file" accept="image/*">
+                        </label>
+                        <label>
+                            标签
+                            <input name="tags" type="text">
+                        </label>
+                        <button type="submit">发布文章</button>
+                    </form>
+                </section>
+            </section>
+        </section>
+
+        <aside class="side-column">
+            <section class="side-card profile-card">
+                <div class="side-title">个人中心</div>
+                <div class="profile-row">
+                    <div id="profileAvatar" class="profile-avatar">U</div>
+                    <div>
+                        <div id="profileName" class="profile-name">未登录</div>
+                        <label class="avatar-upload" for="avatarInput">更换头像</label>
+                        <input id="avatarInput" class="avatar-file-input" type="file" accept="image/*">
+                    </div>
+                </div>
+            </section>
+
+            <section class="side-card">
+                <div class="side-title">创作中心</div>
+                <button id="startWriteBtn" type="button">开始创作</button>
+            </section>
+        </aside>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
